@@ -6,9 +6,9 @@
       "Native": "አማርኛ",
       "Rtl": false,
       "File": "translations/amharic.json",
-      "Sha": "2324b2478ac2bb255484dbfa42558ebf64c94133702e480b972522463669171f",
+      "Sha": "5a8581d23cb349d922cc3993447b80317d2de99cac1d45c2ee0b9ed34dafef18",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ar",
@@ -26,9 +26,9 @@
       "Native": "Հայերեն",
       "Rtl": false,
       "File": "translations/armenian.json",
-      "Sha": "bfc762dafb8e3c1c32fd86c0da0ed43ab028bb0833cd5447307e611d6b52fa99",
+      "Sha": "53547b99877915626fd204fad8cb3ebb20a34d573c9a414d263073994fb7d72b",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "az",
@@ -36,9 +36,9 @@
       "Native": "Azərbaycan",
       "Rtl": false,
       "File": "translations/azerbaijani.json",
-      "Sha": "33e98e6399745170b78e52f3bfb45f51ee78701843a6fbc89f409ccb99182bdd",
+      "Sha": "81f3dd6c28a3b74ba2f588cf2fa03478e63ac24e211ea6d01f2d774a814af3b2",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "bs-BA",
@@ -46,9 +46,9 @@
       "Native": "Bosanski",
       "Rtl": false,
       "File": "translations/bosnian.json",
-      "Sha": "a0a4da797ee8d9ced35bc524423102a164afb84a0fd867abb3b1fb2497f648de",
+      "Sha": "d78dd1ad03d907a8d448e5968e39dd93edc22d18998fa036a3cd6b9aed52bc98",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "bg-BG",
@@ -56,9 +56,9 @@
       "Native": "Български",
       "Rtl": false,
       "File": "translations/bulgarian.json",
-      "Sha": "476bb17cf9bf511fbba657ada43c2bed7c4bcea55012bfac61e718444acb87bb",
+      "Sha": "f0948ce70ffb87dbe7ba3c98345245b1116a8851a32c3b62ada82855d62c2a59",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ca-ES",
@@ -66,9 +66,9 @@
       "Native": "Català",
       "Rtl": false,
       "File": "translations/catalan.json",
-      "Sha": "9e57c6e94a54aac433c720ec286634c474d90ba5b03d84015093b7e0b3cde173",
+      "Sha": "cc8d668c0e38e7da8f076497c774c6faeb216091e788c29665c72cf67ab343cc",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "zh-CN",
@@ -76,9 +76,9 @@
       "Native": "简体中文",
       "Rtl": false,
       "File": "translations/chinese (simplified).json",
-      "Sha": "73fe2369d14950c417c1733cc97fabde80fe366ce06fd04f7dcf0d3f1fe40bc4",
+      "Sha": "1db88be841607444c4670c270f2ac7668aaa6dfe93412d1a14a58314b548bf23",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "zh-TW",
@@ -86,9 +86,9 @@
       "Native": "繁體中文",
       "Rtl": false,
       "File": "translations/chinese (traditional).json",
-      "Sha": "a7086e40cbea08d423e94b6d33523924d1e5322f9e0ed827a7a411d5dfcd5792",
+      "Sha": "49e25ec941cafd12d524196ba11b36c89d3aca4160cf2d3b4a3b24c5cd4cad3a",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "hr-HR",
@@ -96,9 +96,9 @@
       "Native": "Hrvatski",
       "Rtl": false,
       "File": "translations/croatian.json",
-      "Sha": "0a3691c35cb233022f12828de3c5178edbe43fa9cdc2e212d10b491620579dc0",
+      "Sha": "c32250b04a291b16ff03a1dc2e194443ed21afec7379f4909d56d48fd3846882",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "cs-CZ",
@@ -106,9 +106,9 @@
       "Native": "Čeština",
       "Rtl": false,
       "File": "translations/czech.json",
-      "Sha": "52f04035a6822e69579985161a7fbf378e5bf000792f80edadeb10d08c0011aa",
+      "Sha": "d2b3fad380d78b67049a61711b861951d639fd95cbe3b1e3781dfcfaa13193fa",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "da-DK",
@@ -116,9 +116,9 @@
       "Native": "Dansk",
       "Rtl": false,
       "File": "translations/danish.json",
-      "Sha": "a60a53ea54a2c37bfe12c60866131b8e118904f6012a5e769fdb985dbe427970",
+      "Sha": "f7f92297af11aeba2be14d509bb2219682d866c08c19fe5cd891a0356387d2db",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "nl-NL",
@@ -126,9 +126,9 @@
       "Native": "Nederlands",
       "Rtl": false,
       "File": "translations/dutch.json",
-      "Sha": "87affe03d8727129a205af5c4258fac7bf7422b99051bf16b5b89244c1273b33",
+      "Sha": "327ad53253351cfc30c8c7cfd580023ffa880b59651c84d1cfb0ec6f9a94fd46",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "fi-FI",
@@ -136,9 +136,9 @@
       "Native": "Suomi",
       "Rtl": false,
       "File": "translations/finnish.json",
-      "Sha": "5d1d67c548707db3394841120da49db6750bc4b35d1af5d3d59ba17e8d987d8e",
+      "Sha": "1cf994c3a57b1c6f4347b03653b9d6c917490eda36a0b5ca0a3a07047c7a78ce",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "fr-FR",
@@ -146,9 +146,9 @@
       "Native": "Français",
       "Rtl": false,
       "File": "translations/french.json",
-      "Sha": "bc888f3ddab53f576f4338dbe556b3da30a5eb3e1854862b2e479cc6ac0418de",
+      "Sha": "0c4d12ffd0ae3a7f18471b09b34c81138f2b7bfbc8035ddfc187851757fd4708",
       "Maintainer": "teamssUTXO|https://github.com/teamssUTXO",
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ka",
@@ -156,9 +156,9 @@
       "Native": "ქართული",
       "Rtl": false,
       "File": "translations/georgian.json",
-      "Sha": "26494df6077d31e5895319818fd5399530643083b26aedf9502f0148086414fc",
+      "Sha": "53c9fd9485485cb05e4d15c3fac3be4d547fcdc78258ca9d8ff8f0f8f246a777",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "de-DE",
@@ -166,9 +166,9 @@
       "Native": "Deutsch",
       "Rtl": false,
       "File": "translations/german.json",
-      "Sha": "9ee33cb6c4d6dc7499ca12caca0f63306afabdfbf456cbe974956a4420b8d58d",
+      "Sha": "b2028bf72f6ea14baa6cf60388b6a8f28f834ea048de93d630d4ec0fa5c42cf8",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "el-GR",
@@ -176,9 +176,9 @@
       "Native": "Ελληνικά",
       "Rtl": false,
       "File": "translations/greek.json",
-      "Sha": "7242adf2d89f385ecede133c4b8f58c74b6879fae9805a566806a58c55a3e106",
+      "Sha": "e3d50ed06835fafc557c268c95c61e37c12415a3bb3580bc447de26f58181bca",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "he",
@@ -186,9 +186,9 @@
       "Native": "עברית",
       "Rtl": true,
       "File": "translations/hebrew.json",
-      "Sha": "c5facd3613590be0885cb7c81f28c1b2c5bd7166864895306bb5df4cfc251849",
+      "Sha": "1edd043c56dbc50176b6bd55185728a0befc584c7d2327f31f18037a21a82239",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "hi",
@@ -196,9 +196,9 @@
       "Native": "हिंदी",
       "Rtl": false,
       "File": "translations/hindi.json",
-      "Sha": "7d313c3b69d8e6fafd8e58c2ec8810fbed51aa1ef64fd2ced52c42b682f9f064",
+      "Sha": "3df9756e729258dc751f3e71d4497e5349b23f4f04bbe260edd5c79fd74a6ca4",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "hu-HU",
@@ -206,9 +206,9 @@
       "Native": "Magyar",
       "Rtl": false,
       "File": "translations/hungarian.json",
-      "Sha": "03a9bbae1542327f3bf44822fd863806cc6293547380b347e7c28a0a3571dfc5",
+      "Sha": "24b03856763474e2aff2b1f2ec8c863556b1d9f3b0a4238cfd00a6baf50e7c98",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "is-IS",
@@ -216,9 +216,9 @@
       "Native": "Íslenska",
       "Rtl": false,
       "File": "translations/icelandic.json",
-      "Sha": "ee62abb6e962b6873a54a9d73122b163a679283bb30debd11f4d0e087ff0a9a8",
+      "Sha": "bb6e74089fb627fe0b5c3806b3dba74478132b66cff2bece0cce0de6523bf232",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "id",
@@ -226,9 +226,9 @@
       "Native": "Bahasa Indonesia",
       "Rtl": false,
       "File": "translations/indonesian.json",
-      "Sha": "1b37682bf77153396ee3a0cce228c20e7d32481e9271c354cc91503f621e2e5d",
+      "Sha": "7fcc20679b7fc827213d2e65ef5783a932fb452fe974b26bb62ebfc686ef00e4",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "it-IT",
@@ -236,9 +236,9 @@
       "Native": "Italiano",
       "Rtl": false,
       "File": "translations/italian.json",
-      "Sha": "fbed69393fb938dba9e583665540d9b9e629202a98a06d0a483ba498c8b3f22a",
+      "Sha": "13d282679d50e19176172218cf77da78e792c8341fa34b22152024474bee1dfe",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ja-JP",
@@ -246,9 +246,9 @@
       "Native": "日本語",
       "Rtl": false,
       "File": "translations/japanese.json",
-      "Sha": "92a9f90efd465c752046c01218ee88a984c078e90adca4c7e99b6ea507f3bab5",
+      "Sha": "70213361513737fe35409b6d6088c5faee16cec2913aec14f0784b5afeae1751",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "kk-KZ",
@@ -256,9 +256,9 @@
       "Native": "Қазақша",
       "Rtl": false,
       "File": "translations/kazakh.json",
-      "Sha": "12255e9136f09cc8ac34a6de6ddf7cba41a09e12a6d6ea26349eac19c7877f91",
+      "Sha": "127ed6a287ae161e328efccd853c6a5a0508d0214f478ac7b94bbc3938f29ddc",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ko",
@@ -266,9 +266,9 @@
       "Native": "한국어",
       "Rtl": false,
       "File": "translations/korean.json",
-      "Sha": "cb79624dd8ad555f8e75f33010c444ddd9054a8753441e0a37b57a36e7ec79fa",
+      "Sha": "3a7db329c1e7b06287fabd81673934195bc5075fcd08ea0bcce6abb22272e3c6",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "lv",
@@ -276,9 +276,9 @@
       "Native": "Latviešu",
       "Rtl": false,
       "File": "translations/latvian.json",
-      "Sha": "09bf7b9310904b176ae1b87b2d182105b74ce4c685ab85faf54edabd9508dabf",
+      "Sha": "5c1d179b16517a7a24bab3f8237952009c845c2ca3ceb2f38cd91bea24e90aef",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ne-NP",
@@ -286,9 +286,9 @@
       "Native": "नेपाली",
       "Rtl": false,
       "File": "translations/nepali.json",
-      "Sha": "986b2c55130e3fdd7315c213ceced459a3759d7646e6ee26b55043a09224de43",
+      "Sha": "6ccab7ae2f9037784d28d485aa23b873cbe9bfc6595d2f50e313b2d150f15f7f",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "no",
@@ -296,9 +296,9 @@
       "Native": "Norsk",
       "Rtl": false,
       "File": "translations/norwegian.json",
-      "Sha": "ae5ec1daac358106865781822859b55e7868d93d60277ea34f5de9f4446a85a0",
+      "Sha": "a4d1c29a1d28eaedb15e3ba7865158192719bc18f4d2546e0c602819826574ba",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "fa",
@@ -306,9 +306,9 @@
       "Native": "فارسی",
       "Rtl": true,
       "File": "translations/persian.json",
-      "Sha": "2df3bdfbab4bd85ddf5e754da822a6e2226374c6b26f4ddeaf2c3e8efaf1e627",
+      "Sha": "641d94e55de65e43f72ace6d4e225a478fae07252c495281ad532c4b190040ae",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "pl",
@@ -316,9 +316,9 @@
       "Native": "Polski",
       "Rtl": false,
       "File": "translations/polish.json",
-      "Sha": "4be0ae1ef661a310c408a7cad135e1e5e1f251ab3af91eee01b34deaaa4fdb7f",
+      "Sha": "f7a881d09708099421396b95944bddb734f94b0873fc9f2793dc7a4758b54633",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "pt-BR",
@@ -326,9 +326,9 @@
       "Native": "Português (Brasil)",
       "Rtl": false,
       "File": "translations/portuguese (brazil).json",
-      "Sha": "bab79ca23751dfd7a9a9d01a6d3bd8fc37f670a30d989acc8bef7fb6945f58eb",
+      "Sha": "47494b92df983bf67d521d17af8479b0095442edfab46ea9d461da39db601954",
       "Maintainer": "thgO-O|https://github.com/thgO-O",
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "pt-PT",
@@ -336,9 +336,9 @@
       "Native": "Português (Portugal)",
       "Rtl": false,
       "File": "translations/portuguese (portugal).json",
-      "Sha": "bd6a9c64258c23498a06a42bb73126a65b512b6a2302ccc7aadf9abeb583a0c8",
+      "Sha": "ae9f5a13128225631b8bb5c41d38ed503ba7f35f0c8cb49fdb9e63b72406a719",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ro",
@@ -346,9 +346,9 @@
       "Native": "Română",
       "Rtl": false,
       "File": "translations/romanian.json",
-      "Sha": "1650b1a1e7f0e6a51394f9789c9b1feee2d6eb7f32ef897f0ebfa860096878fa",
+      "Sha": "629603af81830591de0ec85a3594f17ae9586bc2d91c3618c8c794930e789d13",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "ru-RU",
@@ -356,9 +356,9 @@
       "Native": "Русский",
       "Rtl": false,
       "File": "translations/russian.json",
-      "Sha": "3a6968e3a44c03c0299681bc7084983384065a7113894c969fd62a010378164e",
+      "Sha": "5ea2cbb94e7f8b900d717ab79a056768a007dea34000951b7d94abfb0d3e790c",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "sr",
@@ -376,9 +376,9 @@
       "Native": "Slovenčina",
       "Rtl": false,
       "File": "translations/slovak.json",
-      "Sha": "14f408c065b19b5d5d92bc37958c9dd88e70fe8cb0056084d74e5a51b5cd2399",
+      "Sha": "af8bcdd39614e2d51044f23884e462958e35cd1e67b20cc209749f6fcf46a0b1",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "sl-SI",
@@ -386,9 +386,9 @@
       "Native": "Slovenščina",
       "Rtl": false,
       "File": "translations/slovenian.json",
-      "Sha": "8883c16cca404f3c3cd1e2caf6a867bf1c15941373ad4aceb0592f3a82cbf4d1",
+      "Sha": "f9cb46a8a18e20f5f4501bc9acf86d5d8737ecf2ddb64037a9d2a11c3588664c",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "es-ES",
@@ -396,9 +396,9 @@
       "Native": "Español",
       "Rtl": false,
       "File": "translations/spanish.json",
-      "Sha": "e9bbc86858551b946b5d29870011702397265c03b335fd6f7caae65ce3032332",
+      "Sha": "49acc603f5cd750203aa68d93841639ab05d9dd96446f8bd45b0088955c8ed86",
       "Maintainer": "daxsosa|https://github.com/daxsosa",
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "sw",
@@ -406,9 +406,9 @@
       "Native": "Kiswahili",
       "Rtl": false,
       "File": "translations/swahili.json",
-      "Sha": "71ba83a707b95a3b952aefd3c047d9ff1a19cc08eceda51a83338f4f43a66f68",
+      "Sha": "bf8a3c879bfac0eef10bbefc4951d31366660a3625ac94bfb35d965e7f01baf6",
       "Maintainer": "comwanga|https://github.com/comwanga",
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "sv",
@@ -416,9 +416,9 @@
       "Native": "Svenska",
       "Rtl": false,
       "File": "translations/swedish.json",
-      "Sha": "591654586fbfc4ddc721ddd22437a9185fd6ccb90c5aa61953e0b42177eeb5a0",
+      "Sha": "9173a6d03153869ce15213791f7db33ef47788a7462c1be38ceb33c16e104aa0",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "th-TH",
@@ -426,9 +426,9 @@
       "Native": "ไทย",
       "Rtl": false,
       "File": "translations/thai.json",
-      "Sha": "be4d7234d458f771df2f717e66f624ca2ee1115259e9ca5db12d17914e246e29",
+      "Sha": "634131796302d5d3c62726ec38f1a6ae4984913166ceba8a433e9d542dc41969",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "tr",
@@ -436,9 +436,9 @@
       "Native": "Türkçe",
       "Rtl": false,
       "File": "translations/turkish.json",
-      "Sha": "778ffe9a72e6d1a4c4bc6581c121b4f87d7a1417285fb7937d04af282a579a48",
+      "Sha": "0db5b6454cee6fda166a090da7f62d510e240d74e0735069fe9ec25670c65946",
       "Maintainer": "Hüseyin Durna|https://github.com/husodrn46",
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "uk-UA",
@@ -446,9 +446,9 @@
       "Native": "Українська",
       "Rtl": false,
       "File": "translations/ukrainian.json",
-      "Sha": "0d9160c4354bb370441cb532dc940308fb9b4fa1fad3081676093a7fa76935c7",
+      "Sha": "129a9c39745088a56aa1769d8beea29521b0396eab49ee9de4d51065ab85ea30",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     },
     {
       "Code": "vi-VN",
@@ -456,9 +456,9 @@
       "Native": "Tiếng Việt",
       "Rtl": false,
       "File": "translations/vietnamese.json",
-      "Sha": "1827708360d11bcbcf768bcc331520174e63917a06763f5038c144408ac47c08",
+      "Sha": "a34695431207d14b3aaad8854ce70f2d9dfc562703ad11cfb892a6de6b159eb4",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T11:11:03Z"
     }
   ],
   "Redirect": null
