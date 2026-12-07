@@ -962,7 +962,7 @@
   "If you do not understand the above, go with the defaults and start scanning.": "إذا لم تفهم ما ورد أعلاه، فامضِ مع الإعدادات الافتراضية وابدأ الفحص.",
   "If you lose it or write it down incorrectly, you may permanently lose access to your funds.": "إذا فقدتها أو كتبتها بشكل غير صحيح، فقد تفقد الوصول إلى أموالك بشكل دائم.",
   "If you lose it or write it down incorrectly, you will permanently lose access to your funds.": "إذا فقدتها أو كتبتها بشكل غير صحيح، فستفقد الوصول إلى أموالك بشكل دائم.",
-  "If your LND REST server is using HTTP or HTTPS with an untrusted certificate, you can set\n                                <code>allowinsecure=true</code> as a fallback.": "تأكد من تعيين {allowinsecure=true} كحل بديل عندما يستخدم خادم LND REST بروتوكول HTTP أو HTTPS مع شهادة غير موثوقة.",
+  "If your LND REST server is using HTTP or HTTPS with an untrusted certificate, you can set\n                                <code>allowinsecure=true</code> as a fallback.": "إذا كان خادم LND REST يستخدم HTTP أو HTTPS بشهادة غير موثوقة، يمكنك تعيين <code>allowinsecure=true</code> كحل بديل.",
   "If your security device has a button, tap on it.": "إذا كان جهاز الأمان الخاص بك يحتوي على زر، اضغط عليه.",
   "Image": "الصورة",
   "Image Size": "حجم الصورة",
