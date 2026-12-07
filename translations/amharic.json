@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "አድራሻ",
   "Amount Due": "የተፈጠረ መጠን",
   "Amount Paid": "የተከፈለ መጠን",

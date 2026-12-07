@@ -354,63 +354,73 @@ public class TranslationOrchestrator
         return results;
     }
 
-    public async Task<Dictionary<string, bool>> UpdateAllLanguagesAsync(bool continueOnError = true)
+    public async Task<Dictionary<string, bool>?> UpdateAllLanguagesAsync(bool continueOnError = true)
     {
         try
         {
             var outputDir = _configuration["Translation:OutputDirectory"] ?? "translations";
-            
+
             if (!Directory.Exists(outputDir))
             {
                 _logger.LogError("Translation directory not found: {OutputDir}", outputDir);
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             var translationFiles = Directory.GetFiles(outputDir, "*.json");
-            
+
             if (translationFiles.Length == 0)
             {
                 _logger.LogWarning("No translation files found in {OutputDir}", outputDir);
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             _logger.LogInformation("Found {Count} translation files to update", translationFiles.Length);
 
             var languageCodes = new List<string>();
+            var skipped = 0;
             foreach (var filePath in translationFiles)
             {
                 var fileName = Path.GetFileNameWithoutExtension(filePath);
 
                 var languageInfo = SupportedLanguages.GetLanguageInfoByName(fileName);
-                if (languageInfo is not null)
-                {
-                    languageCodes.Add(languageInfo.Code);
-                    _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
-                }
-                else
+                if (languageInfo is null)
                 {
                     _logger.LogWarning("  - {FileName} -> Unknown language, skipping", fileName);
+                    continue;
                 }
+                var existing = await _fileWriter.LoadExistingBackendTranslationsAsync(filePath);
+                if (existing.TryGetValue("_scope", out var scope) && scope == "checkout")
+                {
+                    _logger.LogInformation("  - {FileName} -> checkout-only pack, skipping. Use 'update --language {Code}' to complete it",
+                        fileName, languageInfo.Code);
+                    skipped++;
+                    continue;
+                }
+                languageCodes.Add(languageInfo.Code);
+                _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
             }
 
             if (languageCodes.Count == 0)
             {
+                if (skipped > 0)
+                {
+                    _logger.LogInformation("Nothing to update: all {Count} packs are checkout-only", skipped);
+                    return new Dictionary<string, bool>();
+                }
                 _logger.LogError("No valid language files found to update");
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             _logger.LogInformation("Starting update for {Count} languages", languageCodes.Count);
-
-            // Fetch source once for all languages (either from BTCPay Server or GitHub)
             var sourceTranslations = await GetSourceTranslationsAsync();
             _logger.LogInformation("Found {Count} strings in source", sourceTranslations.Count);
-            
+
             return await UpdateMultipleLanguagesWithSourceAsync(languageCodes, sourceTranslations, continueOnError);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error during update-all process");
-            return new Dictionary<string, bool>();
+            return null; // CHANGED
         }
     }
 

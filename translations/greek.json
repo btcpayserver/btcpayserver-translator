@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Διεύθυνση",
   "Amount Due": "Οφειλόμενο ποσό",
   "Amount Paid": "Πληρωθέν ποσό",

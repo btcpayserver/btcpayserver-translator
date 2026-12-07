@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "მისამართი",
   "Amount Due": "გადასახდელი თანხა",
   "Amount Paid": "გადახდული თანხა",

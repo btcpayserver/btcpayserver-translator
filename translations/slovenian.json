@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Naslov",
   "Amount Due": "Znesek, ki ga je potrebno plačati",
   "Amount Paid": "Plačani znesek",

@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Lykill",
   "Amount Due": "Upphæð sem á eftir stendur",
   "Amount Paid": "Greiðsla",

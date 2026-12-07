@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adrese",
   "Amount Due": "Jāsamaksā summa",
   "Amount Paid": "Samaksātā summa",

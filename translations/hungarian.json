@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Cím",
   "Amount Due": "Fizetendő összeg",
   "Amount Paid": "Fizetett összeg",

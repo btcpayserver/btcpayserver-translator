@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Địa chỉ",
   "Amount Due": "Số tiền còn lại phải trả",
   "Amount Paid": "Số tiền đã thanh toán",
