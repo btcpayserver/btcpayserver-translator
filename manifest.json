@@ -16,9 +16,9 @@
       "Native": "العربية",
       "Rtl": true,
       "File": "translations/arabic.json",
-      "Sha": "3de8d552b1b5927cbdcdcb563c2d418475f7715b989154a7e2fb7630fc44db52",
+      "Sha": "53a17d6c7ce45a18a98b984741cdc55304054c87f6b70bd989e43c43ecfdb6ec",
       "Maintainer": null,
-      "Updated": "2026-11-24T07:52:47Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "hy",
@@ -126,9 +126,9 @@
       "Native": "Nederlands",
       "Rtl": false,
       "File": "translations/dutch.json",
-      "Sha": "2fa6622325cafa4a2cbcb751e065d2c19411dc6299189f0d118b34c5ac74304d",
+      "Sha": "87affe03d8727129a205af5c4258fac7bf7422b99051bf16b5b89244c1273b33",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "fi-FI",
@@ -146,9 +146,9 @@
       "Native": "Français",
       "Rtl": false,
       "File": "translations/french.json",
-      "Sha": "4057ee6f58e663f8b070664ccf2c4023574d4df11715d9011edc6c878f9c95cb",
+      "Sha": "bc888f3ddab53f576f4338dbe556b3da30a5eb3e1854862b2e479cc6ac0418de",
       "Maintainer": "teamssUTXO|https://github.com/teamssUTXO",
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "ka",
@@ -166,9 +166,9 @@
       "Native": "Deutsch",
       "Rtl": false,
       "File": "translations/german.json",
-      "Sha": "de11328924cfd28bf3f18ad3c2724113fd2213799a1b24996543cd4e58f29cae",
+      "Sha": "9ee33cb6c4d6dc7499ca12caca0f63306afabdfbf456cbe974956a4420b8d58d",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "el-GR",
@@ -196,9 +196,9 @@
       "Native": "हिंदी",
       "Rtl": false,
       "File": "translations/hindi.json",
-      "Sha": "714cb3722816e62f89a5dd69b70cd35f0b588efac29022e46daae46d771e5cac",
+      "Sha": "7d313c3b69d8e6fafd8e58c2ec8810fbed51aa1ef64fd2ced52c42b682f9f064",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "hu-HU",
@@ -226,9 +226,9 @@
       "Native": "Bahasa Indonesia",
       "Rtl": false,
       "File": "translations/indonesian.json",
-      "Sha": "4183975502ac3a2a0f30dd571b97e567e0fc34abd84f3f25899d3bd847d5bc88",
+      "Sha": "1b37682bf77153396ee3a0cce228c20e7d32481e9271c354cc91503f621e2e5d",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "it-IT",
@@ -236,9 +236,9 @@
       "Native": "Italiano",
       "Rtl": false,
       "File": "translations/italian.json",
-      "Sha": "0c44b4629d969356b2d0819186dce7ffc77f94f38c55f091c29105877f6d4d21",
+      "Sha": "fbed69393fb938dba9e583665540d9b9e629202a98a06d0a483ba498c8b3f22a",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "ja-JP",
@@ -246,9 +246,9 @@
       "Native": "日本語",
       "Rtl": false,
       "File": "translations/japanese.json",
-      "Sha": "ab7a792b3eddf332d26f667cc08a5b8eb84ea22c04871977dc0bce9c51faaf1b",
+      "Sha": "92a9f90efd465c752046c01218ee88a984c078e90adca4c7e99b6ea507f3bab5",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "kk-KZ",
@@ -266,9 +266,9 @@
       "Native": "한국어",
       "Rtl": false,
       "File": "translations/korean.json",
-      "Sha": "0cd3908166c9abd39357bd65090a64503d1bff83ccfd6cf1ba62049addc802ba",
+      "Sha": "cb79624dd8ad555f8e75f33010c444ddd9054a8753441e0a37b57a36e7ec79fa",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "lv",
@@ -296,9 +296,9 @@
       "Native": "Norsk",
       "Rtl": false,
       "File": "translations/norwegian.json",
-      "Sha": "5cdd3a4dcb7deb00fafd4a8f70222822e20def37a5324c56dc4d3dccd598a1b7",
+      "Sha": "ae5ec1daac358106865781822859b55e7868d93d60277ea34f5de9f4446a85a0",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "fa",
@@ -326,9 +326,9 @@
       "Native": "Português (Brasil)",
       "Rtl": false,
       "File": "translations/portuguese (brazil).json",
-      "Sha": "680a294b8cb29fd6d934e4278c373c42efc63e4818e34834bda27803faa14ecb",
+      "Sha": "bab79ca23751dfd7a9a9d01a6d3bd8fc37f670a30d989acc8bef7fb6945f58eb",
       "Maintainer": "thgO-O|https://github.com/thgO-O",
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "pt-PT",
@@ -336,9 +336,9 @@
       "Native": "Português (Portugal)",
       "Rtl": false,
       "File": "translations/portuguese (portugal).json",
-      "Sha": "c9f9118fb74ed32ca5fc8c743a992a49b3b3d5431c5506b961db89fc65550097",
+      "Sha": "bd6a9c64258c23498a06a42bb73126a65b512b6a2302ccc7aadf9abeb583a0c8",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "ro",
@@ -346,9 +346,9 @@
       "Native": "Română",
       "Rtl": false,
       "File": "translations/romanian.json",
-      "Sha": "cdc0405cbba30c1cdef4e7fcb6574729886d3d5224caac373849f4a6264e8ff1",
+      "Sha": "1650b1a1e7f0e6a51394f9789c9b1feee2d6eb7f32ef897f0ebfa860096878fa",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "ru-RU",
@@ -356,9 +356,9 @@
       "Native": "Русский",
       "Rtl": false,
       "File": "translations/russian.json",
-      "Sha": "7bebf3ceee005634061ab74b41b8b77b28967f90f4bc0ac5d595462f582c07fd",
+      "Sha": "3a6968e3a44c03c0299681bc7084983384065a7113894c969fd62a010378164e",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "sr",
@@ -366,9 +366,9 @@
       "Native": "Српски",
       "Rtl": false,
       "File": "translations/serbian.json",
-      "Sha": "a221d3f446ee7e71f544cf7e859ecc33899b3bd6866be69fcfdd409f5744e7cb",
+      "Sha": "d7a0504a54860b77c1f5d7e7c9883b59871182de47db54d7a6ce24514a99af04",
       "Maintainer": "sanya|https://github.com/Sanja22B",
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "sk-SK",
@@ -396,9 +396,9 @@
       "Native": "Español",
       "Rtl": false,
       "File": "translations/spanish.json",
-      "Sha": "18698a2e67a135f6bbf3764c8db25a2ed4f79d1c200bce14ec8819b35b2324e0",
+      "Sha": "e9bbc86858551b946b5d29870011702397265c03b335fd6f7caae65ce3032332",
       "Maintainer": "daxsosa|https://github.com/daxsosa",
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "sw",
@@ -406,9 +406,9 @@
       "Native": "Kiswahili",
       "Rtl": false,
       "File": "translations/swahili.json",
-      "Sha": "1b63827eb35783ebec898d0c3357b01b4ff73dbe7c60fa1451825daf47af4552",
+      "Sha": "71ba83a707b95a3b952aefd3c047d9ff1a19cc08eceda51a83338f4f43a66f68",
       "Maintainer": "comwanga|https://github.com/comwanga",
-      "Updated": "2026-10-24T17:31:00Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "sv",
@@ -426,9 +426,9 @@
       "Native": "ไทย",
       "Rtl": false,
       "File": "translations/thai.json",
-      "Sha": "20a0d2eae172f4803a85f98bae4298332b0f57c8cc45dd0b9e96da95561885f8",
+      "Sha": "be4d7234d458f771df2f717e66f624ca2ee1115259e9ca5db12d17914e246e29",
       "Maintainer": null,
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "tr",
@@ -436,9 +436,9 @@
       "Native": "Türkçe",
       "Rtl": false,
       "File": "translations/turkish.json",
-      "Sha": "b645ddbbc736f4dfded11514458e0ffd19ccd498886f72d822d74d70de23900f",
+      "Sha": "778ffe9a72e6d1a4c4bc6581c121b4f87d7a1417285fb7937d04af282a579a48",
       "Maintainer": "Hüseyin Durna|https://github.com/husodrn46",
-      "Updated": "2026-11-23T15:44:02Z"
+      "Updated": "2026-12-07T05:38:20Z"
     },
     {
       "Code": "uk-UA",
