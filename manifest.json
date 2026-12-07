@@ -16,9 +16,9 @@
       "Native": "العربية",
       "Rtl": true,
       "File": "translations/arabic.json",
-      "Sha": "53a17d6c7ce45a18a98b984741cdc55304054c87f6b70bd989e43c43ecfdb6ec",
+      "Sha": "5082292d53d2fde945f04e84763ccfe083fd6b9513f8521449149af42eee7580",
       "Maintainer": null,
-      "Updated": "2026-12-07T05:38:20Z"
+      "Updated": "2026-12-07T11:27:01Z"
     },
     {
       "Code": "hy",
@@ -196,9 +196,9 @@
       "Native": "हिंदी",
       "Rtl": false,
       "File": "translations/hindi.json",
-      "Sha": "3df9756e729258dc751f3e71d4497e5349b23f4f04bbe260edd5c79fd74a6ca4",
+      "Sha": "d29c8c3f3a5ab39d7f8db24b2680476b5f22cec00c3f5a057b0a13ebf55e926e",
       "Maintainer": null,
-      "Updated": "2026-12-07T11:11:03Z"
+      "Updated": "2026-12-07T11:27:01Z"
     },
     {
       "Code": "hu-HU",
@@ -226,9 +226,9 @@
       "Native": "Bahasa Indonesia",
       "Rtl": false,
       "File": "translations/indonesian.json",
-      "Sha": "7fcc20679b7fc827213d2e65ef5783a932fb452fe974b26bb62ebfc686ef00e4",
+      "Sha": "daa3ba5b19e0feca7778c421e89adac5bc4612078f514b938e4b3c29cb515a51",
       "Maintainer": null,
-      "Updated": "2026-12-07T11:11:03Z"
+      "Updated": "2026-12-07T11:27:01Z"
     },
     {
       "Code": "it-IT",
@@ -426,9 +426,9 @@
       "Native": "ไทย",
       "Rtl": false,
       "File": "translations/thai.json",
-      "Sha": "634131796302d5d3c62726ec38f1a6ae4984913166ceba8a433e9d542dc41969",
+      "Sha": "06547f4cc27da8cd32522f948e5825a3f5385459349ac159762f410783d0731b",
       "Maintainer": null,
-      "Updated": "2026-12-07T11:11:03Z"
+      "Updated": "2026-12-07T11:27:01Z"
     },
     {
       "Code": "tr",
