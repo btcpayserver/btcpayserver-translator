@@ -36,5 +36,6 @@
   "View Details": "Προβολή λεπτομερειών",
   "View receipt": "Προβολή απόδειξης",
   "Your payment has been received and is now processing.": "Η πληρωμή σας έχει ληφθεί και επεξεργάζεται τώρα",
-  "{0} transaction": "{0} συναλλαγή"
+  "{0} transaction": "{0} συναλλαγή",
+  "_scope": "checkout"
 }

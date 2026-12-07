@@ -36,5 +36,6 @@
   "View Details": "Veure detalls",
   "View receipt": "Veure rebut",
   "Your payment has been received and is now processing.": "El seu pagament ha estat rebut i ara s'està processant",
-  "{0} transaction": "{0} transaccions"
+  "{0} transaction": "{0} transaccions",
+  "_scope": "checkout"
 }

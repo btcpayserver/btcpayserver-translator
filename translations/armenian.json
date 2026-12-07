@@ -38,5 +38,6 @@
   "View receipt": "Հաշիվը դիտել",
   "Your payment has been received and is now processing.": "Ձեր վճարումը ստացվել է և ներկայացում է մշակվում",
   "{0} sat/byte": "{0} սատ/բայթ",
-  "{0} transaction": "{0} գործարք"
+  "{0} transaction": "{0} գործարք",
+  "_scope": "checkout"
 }

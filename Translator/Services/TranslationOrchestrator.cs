@@ -382,15 +382,20 @@ public class TranslationOrchestrator
                 var fileName = Path.GetFileNameWithoutExtension(filePath);
 
                 var languageInfo = SupportedLanguages.GetLanguageInfoByName(fileName);
-                if (languageInfo is not null)
-                {
-                    languageCodes.Add(languageInfo.Code);
-                    _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
-                }
-                else
+                if (languageInfo is null)
                 {
                     _logger.LogWarning("  - {FileName} -> Unknown language, skipping", fileName);
+                    continue;
                 }
+                var existing = await _fileWriter.LoadExistingBackendTranslationsAsync(filePath);
+                if (existing.TryGetValue("_scope", out var scope) && scope == "checkout")
+                {
+                    _logger.LogInformation("  - {FileName} -> checkout-only pack, skipping. Use 'update --language {Code}' to complete it",
+                        fileName, languageInfo.Code);
+                    continue;
+                }
+                languageCodes.Add(languageInfo.Code);
+                _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
             }
 
             if (languageCodes.Count == 0)

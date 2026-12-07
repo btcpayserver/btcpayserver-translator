@@ -38,5 +38,6 @@
   "View receipt": "مشاهده رسید",
   "Your payment has been received and is now processing.": "پرداخت شما دریافت شده و در حال پردازش است",
   "{0} sat/byte": "{0} ساتوشی/بایت",
-  "{0} transaction": "تراکنش {0}"
+  "{0} transaction": "تراکنش {0}",
+  "_scope": "checkout"
 }

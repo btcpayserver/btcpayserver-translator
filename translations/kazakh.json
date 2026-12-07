@@ -37,5 +37,6 @@
   "View receipt": "Квитанцияны қарау",
   "Your payment has been received and is now processing.": "Сіздің төлеміңіз қабылданды және осы жағдайда өңдеуі жүргізілуде",
   "{0} sat/byte": "{0} сат/байт",
-  "{0} transaction": "{0} Транзакция"
+  "{0} transaction": "{0} Транзакция",
+  "_scope": "checkout"
 }

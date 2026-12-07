@@ -37,5 +37,6 @@
   "View receipt": "Qəbzə bax",
   "Your payment has been received and is now processing.": "Sizin ödənişiniz qəbul edildi və hazırda işlənir",
   "{0} sat/byte": "{0} sat/bayt",
-  "{0} transaction": "{0} tranzaksiya"
+  "{0} transaction": "{0} tranzaksiya",
+  "_scope": "checkout"
 }

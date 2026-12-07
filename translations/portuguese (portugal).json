@@ -35,5 +35,6 @@
   "View Details": "Ver detalhes",
   "View receipt": "Ver recibo",
   "Your payment has been received and is now processing.": "O seu pagamento foi recebido e está agora a ser processado.",
-  "{0} transaction": "{0} transação"
+  "{0} transaction": "{0} transação",
+  "_scope": "checkout"
 }

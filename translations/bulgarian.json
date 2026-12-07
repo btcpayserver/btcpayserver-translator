@@ -36,5 +36,6 @@
   "View Details": "Преглед на детайлите",
   "View receipt": "Преглед на касовата бележка",
   "Your payment has been received and is now processing.": "Вашето плащане е получено и в момента се обработва",
-  "{0} transaction": "{0} транзакция"
+  "{0} transaction": "{0} транзакция",
+  "_scope": "checkout"
 }

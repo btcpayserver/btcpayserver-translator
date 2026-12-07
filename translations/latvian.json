@@ -37,5 +37,6 @@
   "View receipt": "Apskatīt kvīti",
   "Your payment has been received and is now processing.": "Jūsu maksājums ir saņemts un tagad tiek apstrādāts",
   "{0} sat/byte": "{0} sat/baits",
-  "{0} transaction": "{0} transakcija"
+  "{0} transaction": "{0} transakcija",
+  "_scope": "checkout"
 }

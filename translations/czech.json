@@ -36,5 +36,6 @@
   "View Details": "Zobrazit podrobnosti",
   "View receipt": "Zobrazit účtenku",
   "Your payment has been received and is now processing.": "Vaše platba byla přijata a nyní se zpracovává",
-  "{0} transaction": "{0} transakce"
+  "{0} transaction": "{0} transakce",
+  "_scope": "checkout"
 }

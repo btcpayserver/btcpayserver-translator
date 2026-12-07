@@ -35,5 +35,6 @@
   "View receipt": "Skoða kvittun",
   "Your payment has been received and is now processing.": "Greiðslan þín hefur verið móttekin og er nú í vinnslu",
   "{0} sat/byte": "{0} sæti/bæti",
-  "{0} transaction": "{0} reikningur"
+  "{0} transaction": "{0} reikningur",
+  "_scope": "checkout"
 }

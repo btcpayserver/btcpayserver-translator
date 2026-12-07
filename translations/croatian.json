@@ -36,5 +36,6 @@
   "View Details": "Prikaži detalje",
   "View receipt": "Prikaži račun",
   "Your payment has been received and is now processing.": "Vaša uplata je zaprimljena i sada se obrađuje",
-  "{0} transaction": "{0} transakcija"
+  "{0} transaction": "{0} transakcija",
+  "_scope": "checkout"
 }

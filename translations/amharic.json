@@ -38,5 +38,6 @@
   "View receipt": "ረሲቨርቶችን ይመልከቱ",
   "Your payment has been received and is now processing.": "የትእዛዝህ ክፍያ ተመልክቷል፣ እናንተ በአሁኑ ጊዜ ተጠቀሙ",
   "{0} sat/byte": "{0} ሳት/ባይት",
-  "{0} transaction": "{0} ግብይት"
+  "{0} transaction": "{0} ግብይት",
+  "_scope": "checkout"
 }

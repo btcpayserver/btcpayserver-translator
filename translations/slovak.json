@@ -37,5 +37,6 @@
   "View receipt": "Zobraziť účtenku",
   "Your payment has been received and is now processing.": "Vaša platba bola prijatá a spracováva sa.",
   "{0} sat/byte": "{0} sat/bajt",
-  "{0} transaction": "{0} transakcia"
+  "{0} transaction": "{0} transakcia",
+  "_scope": "checkout"
 }

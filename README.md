@@ -118,6 +118,7 @@ dotnet run -- update-all --continue-on-error
 - `update` - Update a single language
 - `batch-update` - Update specific languages you choose
 - `update-all` - Update all translation files in your translations directory automatically (most convenient!)
+  Packs marked with `"_scope": "checkout"` only translate checkout and are skipped. Remove that line from a pack to start completing it, or run `update --language <code>` on it.
 
 This is useful when BTCPayServer adds new features and strings. Instead of retranslating everything, you can just update with the new additions.
 

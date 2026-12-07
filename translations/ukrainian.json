@@ -38,5 +38,6 @@
   "View receipt": "Переглянути чек",
   "Your payment has been received and is now processing.": "Ваш платіж отримано і зараз обробляється",
   "{0} sat/byte": "{0} сат/байт",
-  "{0} transaction": "транзакція {0}"
+  "{0} transaction": "транзакція {0}",
+  "_scope": "checkout"
 }
