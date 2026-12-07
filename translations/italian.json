@@ -2257,7 +2257,7 @@
   "The store template sets defaults for all new stores. It includes rates settings, default invoice settings, checkout display settings but excludes sensitive data like access tokens, payment method settings, webhooks.": "Il modello del negozio imposta i valori predefiniti per tutti i nuovi negozi. Include le impostazioni dei tassi, le impostazioni predefinite delle fatture, le impostazioni di visualizzazione del checkout ma esclude i dati sensibili come i token di accesso, le impostazioni dei metodi di pagamento, i webhook.",
   "The store will be permanently deleted. This action will also delete all invoices, apps and data associated with the store.": "Il negozio verrà eliminato definitivamente. Questa azione eliminerà anche tutte le fatture, le applicazioni e i dati associati al negozio.",
   "The store will be permanently deleted. This action will also delete all invoices, apps and data associated with the store. Are you sure?": "Il negozio verrà eliminato definitivamente. Questa azione eliminerà anche tutte le fatture, le applicazioni e i dati associati al negozio. Sei sicuro?",
-  "The subscription has already expired and will soon be inactivated": "L'abb",
+  "The subscription has already expired and will soon be inactivated": "L'abbonamento è già scaduto e verrà presto disattivato",
   "The support url of the store": "L'URL di supporto del negozio",
   "The title of the payment request": "Il titolo della richiesta di pagamento",
   "The total number of signatures": "Il numero totale di firme",

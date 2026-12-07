@@ -2076,7 +2076,7 @@
   "Text to display in the tip input": "Textul care va fi afișat în câmpul de introducere a sfaturilor",
   "Text to display on buttons allowing the user to enter a custom amount": "Textul care va fi afișat pe butoane, permițând utilizatorului să introducă o sumă personalizată",
   "Text to display on each button for items with a specific price": "Textul care va fi afișat pe fiecare buton pentru articolele cu un preț specific",
-  "Thank you for your purchase! Your payment has been processed successfully and your subscription is now active.": "Vă mulțumim pentru ach",
+  "Thank you for your purchase! Your payment has been processed successfully and your subscription is now active.": "Vă mulțumim pentru achiziție! Plata dumneavoastră a fost procesată cu succes, iar abonamentul este acum activ.",
   "Thank you for your purchase. Here is your receipt": "Vă mulțumim pentru achiziție. Iată chitanța dumneavoastră.",
   "The <code>macaroon</code> parameter expects the HEX value, it can be obtained using this\n                                command:": "Parametrul <code>macaroon</code> așteaptă valoarea HEX, care poate fi obținută folosind această\n                                comandă:",
   "The API key was not found": "Cheia API nu a fost găsită",

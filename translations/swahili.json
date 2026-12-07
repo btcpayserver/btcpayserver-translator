@@ -2661,7 +2661,7 @@
   "We all forget passwords sometimes. Just provide email address tied to your account, and we'll start the process of helping you recover your account.": "Sisi sote tunasahau nywila wakati mwingine. Toa tu anwani ya barua pepe inayohusiana na akaunti yako, na tutaanza mchakato wa kukusaidia kurejesha akaunti yako.",
   "We recommend users exercise caution and conduct their own research or consult the community before installing any plugin.": "Tunapendekeza watumiaji wawe waangalifu na wafanye utafiti wao wenyewe au washauriane na jumuiya kabla ya kusakinisha programu-jalizi yoyote.",
   "We will try to redeliver any failed delivery after 10 seconds, 1 minute and up to 6 times after 10 minutes": "Tutajaribu kutoa tena uwasilishaji wowote ulioshindwa baada ya sekunde 10, dakika 1 na hadi mara 6 baada ya dakika 10",
-  "We'll send your receipt and account details here": "Tutakutum",
+  "We'll send your receipt and account details here": "Tutakutumia risiti yako na maelezo ya akaunti hapa",
   "Webhook successfully deleted": "Webhook imefutwa kwa mafanikio",
   "Webhooks": "Webhooks",
   "Webhooks allow BTCPay Server to send HTTP events related to your store to another server.": "Webhooks huruhusu BTCPay Server kutuma matukio ya HTTP yanayohusiana na duka lako kwa seva nyingine.",
