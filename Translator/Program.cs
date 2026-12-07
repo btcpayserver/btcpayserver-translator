@@ -254,7 +254,7 @@ class Program
                     try
                     {
                         var translations = await fileWriter.LoadExistingBackendTranslationsAsync(filePath);
-                        count = translations.Count;
+                        count = translations.Keys.Count(k => !k.StartsWith('_'));
                     }
                     catch
                     {
@@ -398,14 +398,16 @@ class Program
             logger.LogInformation("Starting update-all: detecting existing translation files...");
             
             var results = await orchestrator.UpdateAllLanguagesAsync(continueOnError);
-            
-            if (results.Count == 0)
+
+            if (results is null)
             {
                 logger.LogError("No translation files found to update");
                 Environment.Exit(1);
                 return;
             }
-            
+            if (results.Count == 0)
+                return; // every pack was checkout-only, nothing to do
+
             var successCount = results.Values.Count(success => success);
             var totalCount = results.Count;
             

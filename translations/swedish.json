@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adress",
   "Amount Due": "Belopp att betala",
   "Amount Paid": "Betalt belopp",
@@ -37,6 +38,5 @@
   "View Details": "Visa detaljer",
   "View receipt": "Visa kvitto",
   "Your payment has been received and is now processing.": "Din betalning har mottagits och bearbetas nu",
-  "{0} transaction": "{0} transaktion",
-  "_scope": "checkout"
+  "{0} transaction": "{0} transaktion"
 }

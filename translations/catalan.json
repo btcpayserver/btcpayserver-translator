@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adreça",
   "Amount Due": "Quantitat pendent",
   "Amount Paid": "Quantitat pagada",
@@ -36,6 +37,5 @@
   "View Details": "Veure detalls",
   "View receipt": "Veure rebut",
   "Your payment has been received and is now processing.": "El seu pagament ha estat rebut i ara s'està processant",
-  "{0} transaction": "{0} transaccions",
-  "_scope": "checkout"
+  "{0} transaction": "{0} transaccions"
 }

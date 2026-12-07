@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Cím",
   "Amount Due": "Fizetendő összeg",
   "Amount Paid": "Fizetett összeg",
@@ -37,6 +38,5 @@
   "View receipt": "Részletek megtekintése / Nyugta megjelenítése",
   "Your payment has been received and is now processing.": "A fizetésed megérkezett és feldolgozás alatt áll",
   "{0} sat/byte": "{0} sat/bájt",
-  "{0} transaction": "{0} tranzakció",
-  "_scope": "checkout"
+  "{0} transaction": "{0} tranzakció"
 }

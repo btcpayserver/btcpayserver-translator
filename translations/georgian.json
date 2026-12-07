@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "მისამართი",
   "Amount Due": "გადასახდელი თანხა",
   "Amount Paid": "გადახდული თანხა",
@@ -35,6 +36,5 @@
   "View receipt": "View Receipt",
   "Your payment has been received and is now processing.": "თქვენი გადახდა მიღებულია და ახლა მუშაობს",
   "{0} sat/byte": "{0} სატახი/ბაიტი",
-  "{0} transaction": "{0} ტრანზაქცია",
-  "_scope": "checkout"
+  "{0} transaction": "{0} ტრანზაქცია"
 }

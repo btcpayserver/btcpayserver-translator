@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Osoite",
   "Amount Due": "Maksettava summa",
   "Amount Paid": "Maksettu summa",
@@ -38,6 +39,5 @@
   "View receipt": "Näytä kuitti",
   "Your payment has been received and is now processing.": "Maksusi on vastaanotettu ja sitä käsitellään parhaillaan",
   "{0} sat/byte": "{0} sat/tavu",
-  "{0} transaction": "{0} siirto",
-  "_scope": "checkout"
+  "{0} transaction": "{0} siirto"
 }

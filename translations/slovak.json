@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adresa",
   "Amount Due": "Suma na zaplatenie",
   "Amount Paid": "Zaplatená suma",
@@ -37,6 +38,5 @@
   "View receipt": "Zobraziť účtenku",
   "Your payment has been received and is now processing.": "Vaša platba bola prijatá a spracováva sa.",
   "{0} sat/byte": "{0} sat/bajt",
-  "{0} transaction": "{0} transakcia",
-  "_scope": "checkout"
+  "{0} transaction": "{0} transakcia"
 }

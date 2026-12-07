@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Địa chỉ",
   "Amount Due": "Số tiền còn lại phải trả",
   "Amount Paid": "Số tiền đã thanh toán",
@@ -36,6 +37,5 @@
   "View Details": "Xem chi tiết",
   "View receipt": "Xem biên nhận",
   "Your payment has been received and is now processing.": "Thanh toán của bạn đã được nhận và đang được xử lý.",
-  "{0} transaction": "{0} giao dịch",
-  "_scope": "checkout"
+  "{0} transaction": "{0} giao dịch"
 }

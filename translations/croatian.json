@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adresa",
   "Amount Due": "Iznos koji treba platiti",
   "Amount Paid": "Plaćeni iznos",
@@ -36,6 +37,5 @@
   "View Details": "Prikaži detalje",
   "View receipt": "Prikaži račun",
   "Your payment has been received and is now processing.": "Vaša uplata je zaprimljena i sada se obrađuje",
-  "{0} transaction": "{0} transakcija",
-  "_scope": "checkout"
+  "{0} transaction": "{0} transakcija"
 }

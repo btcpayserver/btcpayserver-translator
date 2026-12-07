@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Мекенжай",
   "Amount Due": "Төлемдік сомма",
   "Amount Paid": "Төлем жасалған сомма",
@@ -37,6 +38,5 @@
   "View receipt": "Квитанцияны қарау",
   "Your payment has been received and is now processing.": "Сіздің төлеміңіз қабылданды және осы жағдайда өңдеуі жүргізілуде",
   "{0} sat/byte": "{0} сат/байт",
-  "{0} transaction": "{0} Транзакция",
-  "_scope": "checkout"
+  "{0} transaction": "{0} Транзакция"
 }

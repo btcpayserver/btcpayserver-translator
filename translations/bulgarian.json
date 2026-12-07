@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Адрес",
   "Amount Due": "Дължима сума",
   "Amount Paid": "Платена сума",
@@ -36,6 +37,5 @@
   "View Details": "Преглед на детайлите",
   "View receipt": "Преглед на касовата бележка",
   "Your payment has been received and is now processing.": "Вашето плащане е получено и в момента се обработва",
-  "{0} transaction": "{0} транзакция",
-  "_scope": "checkout"
+  "{0} transaction": "{0} транзакция"
 }

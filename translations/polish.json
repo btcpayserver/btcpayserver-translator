@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "Adres",
   "Amount Due": "Kwota do zapłaty",
   "Amount Paid": "Zapłacona kwota",
@@ -37,6 +38,5 @@
   "View receipt": "Pokaż rachunek",
   "Your payment has been received and is now processing.": "Twoja płatność została odebrana i jest teraz przetwarzana",
   "{0} sat/byte": "{0} sat/bajt",
-  "{0} transaction": "{0} transakcja",
-  "_scope": "checkout"
+  "{0} transaction": "{0} transakcja"
 }

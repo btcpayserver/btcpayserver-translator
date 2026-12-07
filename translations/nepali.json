@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "ठेगाना",
   "Amount Due": "भुक्तान गर्न बाँकी रकम",
   "Amount Paid": "भुक्तान गरिएको रकम",
@@ -38,6 +39,5 @@
   "View receipt": "रसिद हेर्नुहोस्",
   "Your payment has been received and is now processing.": "तपाईंको भुक्तान गरिएको छ र अब प्रक्रिया हुँदै छ।",
   "{0} sat/byte": "{0} सैट/बाइट",
-  "{0} transaction": "{0} लेनदेन",
-  "_scope": "checkout"
+  "{0} transaction": "{0} लेनदेन"
 }

@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "כתובת",
   "Amount Due": "סכום לתשלום",
   "Amount Paid": "סכום ששולם",
@@ -37,6 +38,5 @@
   "View receipt": "הצג קבלה",
   "Your payment has been received and is now processing.": "התשלום שלך התקבל ומעובד כעת",
   "{0} sat/byte": "{0} סאטושי/בייט",
-  "{0} transaction": "{0} פעולה",
-  "_scope": "checkout"
+  "{0} transaction": "{0} פעולה"
 }

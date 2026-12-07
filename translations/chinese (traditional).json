@@ -1,4 +1,5 @@
 {
+  "_scope": "checkout",
   "Address": "地址",
   "Amount Due": "待付金額",
   "Amount Paid": "已付金額",
@@ -37,6 +38,5 @@
   "View Details": "查看詳情",
   "View receipt": "View Receipt",
   "Your payment has been received and is now processing.": "您的付款已經收到並正在處理中",
-  "{0} transaction": "{0}筆交易",
-  "_scope": "checkout"
+  "{0} transaction": "{0}筆交易"
 }
