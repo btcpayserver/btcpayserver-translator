@@ -1368,7 +1368,7 @@
   "One or more signers no longer have wallet signing permission.": "Uno o más firmantes ya no tienen permiso de firma de billetera.",
   "Online": "En línea",
   "Only enable the payment method after user explicitly chooses it": "Solo habilitar el método de pago después de que el usuario lo elija explícitamente",
-  "Only local corrections and additional strings are shown here. Source updates preserve these overrides.": "Solo se muestran",
+  "Only local corrections and additional strings are shown here. Source updates preserve these overrides.": "Aquí solo se muestran las correcciones locales y las cadenas adicionales. Las actualizaciones de la fuente conservan estas anulaciones.",
   "Only meta tags are allowed in HTML headers. Your HTML code has been cleaned up accordingly.": "Solo se permiten metatags en los encabezados HTML. Tu código HTML ha sido limpiado en consecuencia.",
   "Only process payouts when this payout sum is reached.": "Procesar pagos solo cuando se alcance esta suma.",
   "Only send email when the specified JSON Path exists": "Enviar correo electrónico solo cuando exista la ruta JSON especificada",
