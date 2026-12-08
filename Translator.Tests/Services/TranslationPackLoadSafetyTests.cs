@@ -222,7 +222,7 @@ public class TranslationOrchestratorLoadSafetyTests
         using var fixture = new LoadSafetyFixture();
 
         Assert.False(await fixture.Orchestrator.UpdateLanguageAsync("sw"));
-        Assert.Empty(await fixture.Orchestrator.UpdateAllLanguagesAsync());
+        Assert.Null(await fixture.Orchestrator.UpdateAllLanguagesAsync());
 
         Assert.Empty(fixture.Service.SeenRequests);
         Assert.False(File.Exists(fixture.PackPath));
@@ -239,6 +239,7 @@ public class TranslationOrchestratorLoadSafetyTests
 
         var results = await fixture.Orchestrator.UpdateAllLanguagesAsync(continueOnError);
 
+        Assert.NotNull(results);
         Assert.False(Assert.Single(results).Value);
         Assert.Empty(fixture.Service.SeenRequests);
         Assert.False(File.Exists(fixture.PackPath));
@@ -259,13 +260,14 @@ public class TranslationOrchestratorLoadSafetyTests
 
         var results = all
             ? await fixture.Orchestrator.UpdateAllLanguagesAsync(continueOnError)
-            : await fixture.Orchestrator.UpdateMultipleLanguagesAsync(new[] { "sw", "fr" }, continueOnError);
+            : await fixture.Orchestrator.UpdateMultipleLanguagesAsync(new[] { "sw", "fr-FR" }, continueOnError);
 
+        Assert.NotNull(results);
         Assert.False(results["sw"]);
         if (continueOnError)
         {
             Assert.Equal(2, results.Count);
-            Assert.True(results["fr"]);
+            Assert.True(results["fr-FR"]);
         }
         else
         {
@@ -335,6 +337,7 @@ internal sealed class LoadSafetyFixture : IDisposable
         if (!all)
             return await Orchestrator.UpdateLanguageAsync("sw");
         var results = await Orchestrator.UpdateAllLanguagesAsync();
+        Assert.NotNull(results);
         Assert.Single(results);
         return results["sw"];
     }

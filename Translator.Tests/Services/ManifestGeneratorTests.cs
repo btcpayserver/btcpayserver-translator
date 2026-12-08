@@ -10,6 +10,41 @@ namespace BTCPayTranslator.Tests.Services;
 public class ManifestGeneratorTests
 {
     [Fact]
+    public async Task GenerateManifest_IgnoresReportFiles()
+    {
+        var tempDir = CreateTempDirectory();
+        var translationsDir = Path.Combine(tempDir, "translations");
+        Directory.CreateDirectory(translationsDir);
+        var manifestPath = Path.Combine(tempDir, "manifest.json");
+
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(translationsDir, "French.json"), """
+                {
+                  "_maintainer": "alice|https://github.com/alice",
+                  "hello": "bonjour"
+                }
+                """);
+            await File.WriteAllTextAsync(Path.Combine(translationsDir, "French.report.json"), "{}");
+
+            var sut = CreateSut();
+            var result = await sut.GenerateManifest(translationsDir, manifestPath);
+
+            Assert.True(result);
+            var manifest = await ReadManifest(manifestPath);
+            var entry = Assert.Single(manifest.Languages);
+            Assert.Equal("translations/French.json", entry.File);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
     public async Task GenerateManifest_WritesManifest_ForValidTranslationFile()
     {
         var tempDir = CreateTempDirectory();
@@ -36,8 +71,7 @@ public class ManifestGeneratorTests
             var manifest = await ReadManifest(manifestPath);
             var entry = Assert.Single(manifest.Languages);
 
-            Assert.Equal("fr", entry.Code);
-            Assert.Equal("fr-FR", entry.Bcp47);
+            Assert.Equal("fr-FR", entry.Code);
             Assert.Equal("French", entry.Name);
             Assert.Equal("Français", entry.Native);
             Assert.Equal("translations/French.json", entry.File);
@@ -153,8 +187,7 @@ public class ManifestGeneratorTests
                 new List<ManifestEntry>
                 {
                     new(
-                        Code: "fr",
-                        Bcp47: "fr-FR",
+                        Code: "fr-FR",
                         Name: "French",
                         Native: "Français",
                         Rtl: false,
@@ -207,8 +240,7 @@ public class ManifestGeneratorTests
                 new List<ManifestEntry>
                 {
                     new(
-                        Code: "fr",
-                        Bcp47: "fr-FR",
+                        Code: "fr-FR",
                         Name: "French",
                         Native: "Français",
                         Rtl: false,

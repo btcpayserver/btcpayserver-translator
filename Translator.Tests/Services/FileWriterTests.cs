@@ -12,7 +12,7 @@ public class FileWriterTests
     public async Task WriteBackendTranslationFileAsync_WritesSortedJson()
     {
         var sut = new FileWriter(NullLogger<FileWriter>.Instance);
-        var language = SupportedLanguages.GetLanguageInfo("fr")!;
+        var language = SupportedLanguages.GetLanguageInfo("fr-FR")!;
         var tempDir = CreateTempDirectory();
         var outputPath = Path.Combine(tempDir, "french.json");
 
@@ -109,6 +109,36 @@ public class FileWriterTests
             Assert.Equal("French", report["Language"]?.Value<string>());
             Assert.Equal(1, report["Translation"]?["SuccessfulTranslations"]?.Value<int>());
             Assert.Equal(1, report["Translation"]?["FailedTranslations"]?.Value<int>());
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task InsertMissingKeysAsync_InsertsOnce_WhenAKeyMatchesTheOldTopSentinel()
+    {
+        var tempDir = CreateTempDirectory();
+        try
+        {
+            var path = Path.Combine(tempDir, "french.json");
+            await File.WriteAllTextAsync(path, "{\n  \" TOP\": \"haut\",\n  \"b\": \"bee\"\n}");
+
+            var sut = new FileWriter(NullLogger<FileWriter>.Instance);
+            var added = await sut.InsertMissingKeysAsync(path, new Dictionary<string, string>
+            {
+                [" TOP"] = "TOP",
+                ["a"] = "A",
+                ["b"] = "B"
+            });
+
+            Assert.Equal(1, added);
+            Assert.Equal("{\n  \" TOP\": \"haut\",\n  \"a\": \"A\",\n  \"b\": \"bee\"\n}",
+                await File.ReadAllTextAsync(path));
         }
         finally
         {
