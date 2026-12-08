@@ -148,6 +148,13 @@ internal static class TranslationValidationRules
         "More information...",
     };
 
+    private static readonly Dictionary<string, HashSet<string>> SameAsEnglishByFile = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["romanian.json"] = new(StringComparer.Ordinal) { "Text" },
+    };
+
+    public static bool IsAllowedSameAsEnglish(string fileName, string key) =>
+        SameAsEnglishByFile.TryGetValue(fileName, out var keys) && keys.Contains(key);
 
     private static readonly HashSet<string> TechnicalAllowTokens = new(StringComparer.OrdinalIgnoreCase)
     {

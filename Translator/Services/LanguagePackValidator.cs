@@ -118,7 +118,8 @@ public class LanguagePackValidator
                     continue;
                 }
 
-                if (TranslationValidationRules.IsShortKeyEnglishFallback(key, value))
+                if (TranslationValidationRules.IsShortKeyEnglishFallback(key, value) && 
+                    !TranslationValidationRules.IsAllowedSameAsEnglish(Path.GetFileName(filePath), key))
                 {
                     issues.Add(new ValidationIssue(Path.GetFileName(filePath), key, "Common UI label left untranslated (value equals English key)"));
                     if (fix)
@@ -138,7 +139,7 @@ public class LanguagePackValidator
 
             if (fix && fileChanged)
             {
-                await File.WriteAllTextAsync(filePath, json.ToString(Formatting.Indented));
+                await File.WriteAllTextAsync(filePath, json.ToString(Formatting.Indented).Replace("\r\n", "\n"));
                 _logger.LogInformation("Fixed suspicious/mismatched entries in {FileName}", Path.GetFileName(filePath));
             }
         }

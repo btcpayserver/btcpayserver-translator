@@ -54,7 +54,7 @@ public class TranslationOrchestrator
             var languageInfo = SupportedLanguages.GetLanguageInfo(languageCode);
             if (languageInfo == null)
             {
-                _logger.LogError("Unsupported language code: {LanguageCode}", languageCode);
+                LogUnsupportedLanguage(languageCode);
                 return false;
             }
 
@@ -198,7 +198,7 @@ public class TranslationOrchestrator
             var languageInfo = SupportedLanguages.GetLanguageInfo(languageCode);
             if (languageInfo == null)
             {
-                _logger.LogError("Unsupported language code: {LanguageCode}", languageCode);
+                LogUnsupportedLanguage(languageCode);
                 return false;
             }
 
@@ -257,66 +257,73 @@ public class TranslationOrchestrator
         return results;
     }
 
-    public async Task<Dictionary<string, bool>> UpdateAllLanguagesAsync(bool continueOnError = true)
+    public async Task<Dictionary<string, bool>?> UpdateAllLanguagesAsync(bool continueOnError = true)
     {
         try
         {
             var outputDir = _configuration["Translation:OutputDirectory"] ?? "translations";
-            
+
             if (!Directory.Exists(outputDir))
             {
                 _logger.LogError("Translation directory not found: {OutputDir}", outputDir);
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             var translationFiles = Directory.GetFiles(outputDir, "*.json");
-            
+
             if (translationFiles.Length == 0)
             {
                 _logger.LogWarning("No translation files found in {OutputDir}", outputDir);
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             _logger.LogInformation("Found {Count} translation files to update", translationFiles.Length);
 
             var languageCodes = new List<string>();
+            var skipped = 0;
             foreach (var filePath in translationFiles)
             {
                 var fileName = Path.GetFileNameWithoutExtension(filePath);
-                
-                var languageEntry = SupportedLanguages.Languages
-                    .FirstOrDefault(kvp => kvp.Value.Name.Equals(fileName, StringComparison.OrdinalIgnoreCase));
-                
-                if (!languageEntry.Equals(default(KeyValuePair<string, LanguageInfo>)))
-                {
-                    languageCodes.Add(languageEntry.Key);
-                    _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", 
-                        fileName, languageEntry.Key, languageEntry.Value.Name);
-                }
-                else
+
+                var languageInfo = SupportedLanguages.GetLanguageInfoByName(fileName);
+                if (languageInfo is null)
                 {
                     _logger.LogWarning("  - {FileName} -> Unknown language, skipping", fileName);
+                    continue;
                 }
+                var existing = await _fileWriter.LoadExistingBackendTranslationsAsync(filePath);
+                if (existing.TryGetValue("_scope", out var scope) && scope == "checkout")
+                {
+                    _logger.LogInformation("  - {FileName} -> checkout-only pack, skipping. Use 'update --language {Code}' to complete it",
+                        fileName, languageInfo.Code);
+                    skipped++;
+                    continue;
+                }
+                languageCodes.Add(languageInfo.Code);
+                _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
             }
 
             if (languageCodes.Count == 0)
             {
+                if (skipped > 0)
+                {
+                    _logger.LogInformation("Nothing to update: all {Count} packs are checkout-only", skipped);
+                    return new Dictionary<string, bool>();
+                }
                 _logger.LogError("No valid language files found to update");
-                return new Dictionary<string, bool>();
+                return null;
             }
 
             _logger.LogInformation("Starting update for {Count} languages", languageCodes.Count);
-
-            // Fetch source once for all languages (either from BTCPay Server or GitHub)
             var sourceTranslations = await GetSourceTranslationsAsync();
             _logger.LogInformation("Found {Count} strings in source", sourceTranslations.Count);
-            
+
             return await UpdateMultipleLanguagesWithSourceAsync(languageCodes, sourceTranslations, continueOnError);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error during update-all process");
-            return new Dictionary<string, bool>();
+            return null; // CHANGED
         }
     }
 
@@ -368,7 +375,7 @@ public class TranslationOrchestrator
             var languageInfo = SupportedLanguages.GetLanguageInfo(languageCode);
             if (languageInfo == null)
             {
-                _logger.LogError("Unsupported language code: {LanguageCode}", languageCode);
+                LogUnsupportedLanguage(languageCode);
                 return false;
             }
 
@@ -401,7 +408,7 @@ public class TranslationOrchestrator
             }
 
             var newKeys = sourceTranslations.Keys.Except(existingTranslations.Keys).ToList();
-            var deletedKeys = existingTranslations.Keys.Except(sourceTranslations.Keys).ToList();
+            var deletedKeys = existingTranslations.Keys.Except(sourceTranslations.Keys).Where(k => !IsMetadataKey(k)).ToList();
 
             _logger.LogInformation("{Language}: {NewCount} new, {DeletedCount} deleted, {UnchangedCount} unchanged",
                 languageInfo.Name, newKeys.Count, deletedKeys.Count, existingTranslations.Keys.Intersect(sourceTranslations.Keys).Count());
@@ -498,7 +505,19 @@ public class TranslationOrchestrator
         }
     }
 
+    // Keys starting with "_" (like _maintainer) are notes about the pack, not BTCPay strings. Update must never delete them.
     private static bool IsMetadataKey(string key) => key.StartsWith('_');
+
+    private void LogUnsupportedLanguage(string languageCode)
+    {
+        var suggestions = SupportedLanguages.SuggestCodes(languageCode).ToList();
+        if (suggestions.Count > 0)
+            _logger.LogError("Unsupported language code: {LanguageCode}. Did you mean: {Suggestions}?",
+                languageCode, string.Join(", ", suggestions));
+        else
+            _logger.LogError("Unsupported language code: {LanguageCode}. Run list-languages to see supported codes.",
+                languageCode);
+    }
 
     /// <summary>
     /// Inserts newly-added English source keys into existing translation files as English placeholders,
@@ -518,11 +537,17 @@ public class TranslationOrchestrator
 
         var filterCodes = languageCodes is null
             ? null
-            : languageCodes
-                .Where(c => !string.IsNullOrWhiteSpace(c))
+            : languageCodes.Where(c => !string.IsNullOrWhiteSpace(c))
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
         if (filterCodes is { Count: 0 })
             filterCodes = null;
+
+        if (filterCodes != null)
+        {
+            foreach (var unknown in filterCodes.Where(c => SupportedLanguages.GetLanguageInfo(c) is null))
+                LogUnsupportedLanguage(unknown);
+        }
 
         var sourceTranslations = await GetSourceTranslationsAsync();
         _logger.LogInformation("Found {Count} strings in source", sourceTranslations.Count);
@@ -547,7 +572,7 @@ public class TranslationOrchestrator
                 continue;
             }
 
-            var (code, _) = match.Value;
+            var code = match.Code;
             if (filterCodes != null && !filterCodes.Contains(code))
                 continue;
             

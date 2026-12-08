@@ -88,7 +88,7 @@ public class TranslationOrchestratorTests
             var (extractor, inputFile) = CreateExtractorFromKnownTranslationsFile(tempDir);
             var fakeService = new FakeTranslationService(r => new TranslationResponse(r.Key, $"fr-{r.SourceText}", true));
             var fileWriter = new FileWriter(NullLogger<FileWriter>.Instance);
-            var language = SupportedLanguages.GetLanguageInfo("fr")!;
+            var language = SupportedLanguages.GetLanguageInfo("fr-FR")!;
             var outputPath = Path.Combine(tempDir, $"{language.Name.ToLower()}.json");
 
             await fileWriter.WriteBackendTranslationFileAsync(
@@ -108,7 +108,7 @@ public class TranslationOrchestratorTests
                     ["Translation:DelayBetweenRequests"] = "0"
                 });
 
-            var success = await orchestrator.TranslateToLanguageAsync("fr");
+            var success = await orchestrator.TranslateToLanguageAsync("fr-FR");
 
             Assert.True(success);
             Assert.Equal(2, fakeService.SeenRequests.Count);
@@ -137,7 +137,7 @@ public class TranslationOrchestratorTests
             var (extractor, inputFile) = CreateExtractorFromKnownTranslationsFile(tempDir);
             var fakeService = new FakeTranslationService();
             var fileWriter = new FileWriter(NullLogger<FileWriter>.Instance);
-            var language = SupportedLanguages.GetLanguageInfo("fr")!;
+            var language = SupportedLanguages.GetLanguageInfo("fr-FR")!;
             var outputPath = Path.Combine(tempDir, $"{language.Name.ToLower()}.json");
 
             await fileWriter.WriteBackendTranslationFileAsync(
@@ -159,7 +159,7 @@ public class TranslationOrchestratorTests
                     ["Translation:InputFile"] = inputFile
                 });
 
-            var success = await orchestrator.TranslateToLanguageAsync("fr");
+            var success = await orchestrator.TranslateToLanguageAsync("fr-FR");
 
             Assert.True(success);
             Assert.Empty(fakeService.SeenRequests);
@@ -182,7 +182,7 @@ public class TranslationOrchestratorTests
             var (extractor, inputFile) = CreateExtractorFromKnownTranslationsFile(tempDir);
             var fakeService = new FakeTranslationService(r => new TranslationResponse(r.Key, $"upd-{r.SourceText}", true));
             var fileWriter = new FileWriter(NullLogger<FileWriter>.Instance);
-            var language = SupportedLanguages.GetLanguageInfo("fr")!;
+            var language = SupportedLanguages.GetLanguageInfo("fr-FR")!;
             var outputPath = Path.Combine(tempDir, $"{language.Name.ToLower()}.json");
 
             await fileWriter.WriteBackendTranslationFileAsync(
@@ -207,7 +207,7 @@ public class TranslationOrchestratorTests
                     ["Translation:MaxPruneRatio"] = "0.5"
                 });
 
-            var success = await orchestrator.UpdateLanguageAsync("fr");
+            var success = await orchestrator.UpdateLanguageAsync("fr-FR");
 
             Assert.True(success);
             Assert.Single(fakeService.SeenRequests);
@@ -218,6 +218,104 @@ public class TranslationOrchestratorTests
             Assert.Equal("bonjour", written["hello"]);
             Assert.Equal("upd-bye", written["bye"]);
             Assert.False(written.ContainsKey("obsolete"));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task UpdateLanguageAsync_KeepsMaintainer()
+    {
+        var tempDir = CreateTempDirectory();
+        try
+        {
+            var (extractor, inputFile) = CreateExtractorFromKnownTranslationsFile(tempDir);
+            var fakeService = new FakeTranslationService(r => new TranslationResponse(r.Key, $"upd-{r.SourceText}", true));
+            var fileWriter = new FileWriter(NullLogger<FileWriter>.Instance);
+            var language = SupportedLanguages.GetLanguageInfo("fr-FR")!;
+            var outputPath = Path.Combine(tempDir, $"{language.Name.ToLower()}.json");
+
+            await fileWriter.WriteBackendTranslationFileAsync(
+                outputPath,
+                language,
+                new Dictionary<string, string>
+                {
+                    ["_maintainer"] = "alice|https://github.com/alice",
+                    ["hello"] = "bonjour"
+                });
+
+            var orchestrator = CreateOrchestrator(
+                extractor,
+                fileWriter,
+                fakeService,
+                new Dictionary<string, string?>
+                {
+                    ["Translation:OutputDirectory"] = tempDir,
+                    ["Translation:InputFile"] = inputFile,
+                    ["Translation:BatchSize"] = "10",
+                    ["Translation:DelayBetweenRequests"] = "0"
+                });
+
+            var success = await orchestrator.UpdateLanguageAsync("fr-FR");
+
+            Assert.True(success);
+            var written = await fileWriter.LoadExistingBackendTranslationsAsync(outputPath);
+            Assert.Equal("alice|https://github.com/alice", written["_maintainer"]);
+            Assert.Equal("bonjour", written["hello"]);
+            Assert.Equal("upd-bye", written["bye"]);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task UpdateAllLanguagesAsync_KeepsMaintainer()
+    {
+        var tempDir = CreateTempDirectory();
+        try
+        {
+            var (extractor, inputFile) = CreateExtractorFromKnownTranslationsFile(tempDir);
+            var fakeService = new FakeTranslationService(r => new TranslationResponse(r.Key, $"all-{r.SourceText}", true));
+            var fileWriter = new FileWriter(NullLogger<FileWriter>.Instance);
+            var frenchPath = Path.Combine(tempDir, "french.json");
+
+            await fileWriter.WriteBackendTranslationFileAsync(
+                frenchPath,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
+                new Dictionary<string, string>
+                {
+                    ["_maintainer"] = "alice|https://github.com/alice",
+                    ["hello"] = "bonjour"
+                });
+
+            var orchestrator = CreateOrchestrator(
+                extractor,
+                fileWriter,
+                fakeService,
+                new Dictionary<string, string?>
+                {
+                    ["Translation:OutputDirectory"] = tempDir,
+                    ["Translation:InputFile"] = inputFile,
+                    ["Translation:BatchSize"] = "10",
+                    ["Translation:DelayBetweenRequests"] = "0"
+                });
+
+            var results = await orchestrator.UpdateAllLanguagesAsync();
+
+            Assert.True(results["fr-FR"]);
+            var written = await fileWriter.LoadExistingBackendTranslationsAsync(frenchPath);
+            Assert.Equal("alice|https://github.com/alice", written["_maintainer"]);
+            Assert.Equal("all-bye", written["bye"]);
         }
         finally
         {
@@ -240,7 +338,7 @@ public class TranslationOrchestratorTests
 
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "french.json"),
-                SupportedLanguages.GetLanguageInfo("fr")!,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
                 new Dictionary<string, string> { ["hello"] = "bonjour" });
 
             await File.WriteAllTextAsync(Path.Combine(tempDir, "unknown.json"), "{\"test\":\"test\"}");
@@ -260,7 +358,7 @@ public class TranslationOrchestratorTests
             var results = await orchestrator.UpdateAllLanguagesAsync();
 
             Assert.Single(results);
-            Assert.True(results["fr"]);
+            Assert.True(results["fr-FR"]);
         }
         finally
         {
@@ -282,7 +380,7 @@ public class TranslationOrchestratorTests
 
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "french.json"),
-                SupportedLanguages.GetLanguageInfo("fr")!,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
                 new Dictionary<string, string> { ["hello"] = "bonjour" });
 
             var orchestrator = CreateOrchestrator(
@@ -325,7 +423,7 @@ public class TranslationOrchestratorTests
 
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "french.json"),
-                SupportedLanguages.GetLanguageInfo("fr")!,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
                 new Dictionary<string, string> { ["hello"] = "bonjour" });
             await File.WriteAllTextAsync(Path.Combine(tempDir, "unknown.json"), "{\r\n  \"test\": \"test\"\r\n}");
 
@@ -366,11 +464,11 @@ public class TranslationOrchestratorTests
 
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "french.json"),
-                SupportedLanguages.GetLanguageInfo("fr")!,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
                 new Dictionary<string, string> { ["hello"] = "bonjour" });
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "german.json"),
-                SupportedLanguages.GetLanguageInfo("de")!,
+                SupportedLanguages.GetLanguageInfo("de-DE")!,
                 new Dictionary<string, string> { ["hello"] = "hallo" });
 
             var orchestrator = CreateOrchestrator(
@@ -383,7 +481,7 @@ public class TranslationOrchestratorTests
                     ["Translation:InputFile"] = inputFile
                 });
 
-            var result = await orchestrator.RefreshKeysAsync(new[] { "fr" });
+            var result = await orchestrator.RefreshKeysAsync(new[] { "fr-FR" });
 
             Assert.Equal(1, result.FilesProcessed);
             Assert.True(result.AddedByFile.ContainsKey("french.json"));
@@ -412,7 +510,7 @@ public class TranslationOrchestratorTests
 
             await fileWriter.WriteBackendTranslationFileAsync(
                 Path.Combine(tempDir, "french.json"),
-                SupportedLanguages.GetLanguageInfo("fr")!,
+                SupportedLanguages.GetLanguageInfo("fr-FR")!,
                 new Dictionary<string, string> { ["hello"] = "bonjour" });
 
             var orchestrator = CreateOrchestrator(
@@ -794,9 +892,10 @@ public class TranslationOrchestratorTests
 
             var results = await orchestrator.UpdateAllLanguagesAsync();
 
+            Assert.NotNull(results);
             Assert.Equal(2, results.Count);
-            Assert.True(results["fr"]);
-            Assert.False(results["de"]);
+            Assert.True(results["fr-FR"]);
+            Assert.False(results["de-DE"]);
             Assert.Equal(new[] { "_maintainer", "_source", "bye", "hello" }, ReadKeys(frenchPath));
             Assert.Equal(germanBytes, await File.ReadAllBytesAsync(germanPath));
         }
@@ -813,12 +912,13 @@ public class TranslationOrchestratorTests
     {
         if (!updateAll)
         {
-            return await orchestrator.UpdateLanguageAsync("fr");
+            return await orchestrator.UpdateLanguageAsync("fr-FR");
         }
 
         var results = await orchestrator.UpdateAllLanguagesAsync();
-        Assert.True(results.ContainsKey("fr"), "update-all must report a result for french.json");
-        return results["fr"];
+        Assert.NotNull(results);
+        Assert.True(results.ContainsKey("fr-FR"), "update-all must report a result for french.json");
+        return results["fr-FR"];
     }
 
     private static Dictionary<string, string?> UpdateSettings(string outputDirectory, string inputFile, string? maxPruneRatio = null)

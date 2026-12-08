@@ -61,6 +61,7 @@ public class BaseTranslationService : ITranslationService, IDisposable
         // JSON parse failures, or thrown exceptions, where there was no LLM answer to call
         // "invalid" in the next prompt.
         var lastFailureWasValidation = false;
+        var tokenMultiplier = 1;
 
         for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
@@ -68,7 +69,7 @@ public class BaseTranslationService : ITranslationService, IDisposable
             {
                 var strictMode = lastFailureWasValidation;
                 lastFailureWasValidation = false;
-                var maxTokens = ComputeMaxTokens(request.SourceText);
+                var maxTokens = ComputeMaxTokens(request.SourceText) * tokenMultiplier;
 
                 var requestBody = new
                 {
@@ -136,6 +137,20 @@ public class BaseTranslationService : ITranslationService, IDisposable
                     message.TryGetProperty("content", out var contentElement))
                 {
                     var translatedText = contentElement.GetString()?.Trim();
+                    if (choices[0].TryGetProperty("finish_reason", out var finishReason) && finishReason.GetString() == "length")
+                    {
+                        _logger.LogWarning("Translation for key '{Key}' was cut off at {MaxTokens} tokens (attempt {Attempt}/{MaxRetries}), retrying with more",
+                            request.Key, maxTokens, attempt, maxRetries);
+
+                        if (attempt == maxRetries)
+                        {
+                            return new TranslationResponse(request.Key, string.Empty, false, "Translation cut off at max_tokens");
+                        }
+
+                        tokenMultiplier *= 2;
+                        continue;
+                    }
+
                     if (!string.IsNullOrEmpty(translatedText))
                     {
                         if (!IsValidTranslationOutput(request.SourceText, translatedText, out var reason))

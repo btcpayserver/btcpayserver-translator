@@ -101,7 +101,7 @@ class Program
     {
         var languageOption = new Option<string>(
             "--language",
-            "Language code to translate to (e.g., 'hi', 'es', 'fr')")
+            "Language code to translate to (e.g., 'hi', 'es-ES', 'fr-FR'). See list-languages.")
         {
             IsRequired = true
         };
@@ -148,7 +148,7 @@ class Program
     {
         var languagesOption = new Option<string[]>(
             "--languages",
-            "Multiple language codes to translate to (e.g., 'hi es fr')")
+            "Multiple language codes to translate to (e.g., 'hi es-ES fr-FR')")
         {
             IsRequired = true,
             AllowMultipleArgumentsPerToken = true
@@ -216,10 +216,9 @@ class Program
         {
             Console.WriteLine("Supported Languages:");
             Console.WriteLine("===================");
-            
             foreach (var lang in SupportedLanguages.GetAllLanguages().OrderBy(l => l.Name))
             {
-                Console.WriteLine($"{lang.Code,-10} {lang.Name,-20} {lang.NativeName}");
+                Console.WriteLine($"{lang.Code,-10} {lang.Name,-22} {lang.NativeName}");
             }
         });
 
@@ -255,7 +254,7 @@ class Program
                     try
                     {
                         var translations = await fileWriter.LoadExistingBackendTranslationsAsync(filePath);
-                        count = translations.Count;
+                        count = translations.Keys.Count(k => !k.StartsWith('_'));
                     }
                     catch
                     {
@@ -275,7 +274,7 @@ class Program
     {
         var languageOption = new Option<string>(
             "--language",
-            "Language code to update (e.g., 'hi', 'es', 'fr')")
+            "Language code to update (e.g., 'hi', 'es-ES', 'fr-FR'). See list-languages.")
         {
             IsRequired = true
         };
@@ -317,7 +316,7 @@ class Program
     {
         var languagesOption = new Option<string[]>(
             "--languages",
-            "Multiple language codes to update (e.g., 'hi es fr')")
+            "Multiple language codes to update (e.g., 'hi es-ES fr-FR')")
         {
             IsRequired = true,
             AllowMultipleArgumentsPerToken = true
@@ -399,14 +398,16 @@ class Program
             logger.LogInformation("Starting update-all: detecting existing translation files...");
             
             var results = await orchestrator.UpdateAllLanguagesAsync(continueOnError);
-            
-            if (results.Count == 0)
+
+            if (results is null)
             {
                 logger.LogError("No translation files found to update");
                 Environment.Exit(1);
                 return;
             }
-            
+            if (results.Count == 0)
+                return; // every pack was checkout-only, nothing to do
+
             var successCount = results.Values.Count(success => success);
             var totalCount = results.Count;
             
@@ -440,7 +441,7 @@ class Program
 
         var languagesOption = new Option<string[]>(
             "--languages",
-            "Optional language codes to limit the refresh to (e.g. 'fr es'). Omit to refresh all files.")
+            "Optional language codes to limit the refresh to (e.g. 'fr-FR es-ES'). Omit to refresh all files.")
         {
             IsRequired = false,
             AllowMultipleArgumentsPerToken = true
