@@ -147,6 +147,27 @@ dotnet run -- refresh-keys
 
 Options: `--source-file <path>` (local file, overrides the configured InputFile), `--btcpay-url <url>` (takes precedence over `--source-file`), `--languages <codes>` (optional filter; omit to refresh all files).
 
+### Validate Translation Packs Before Submitting
+
+Run the same read-only validation command used in CI after editing a pack:
+
+```bash
+dotnet run -- validate-packs
+```
+
+The command scans the JSON files in the configured translation output directory for issues
+such as mismatched placeholders and suspicious generated text. It does not call OpenRouter
+or require an API key. It exits with status 1 if it reports any issues.
+
+To explicitly apply automatic fixes, run:
+
+```bash
+dotnet run -- validate-packs --fix
+```
+
+Fix mode can restore English fallback text or remove affected keys. Review the resulting
+translation diff before committing; entries still reported after the fix passes need manual review.
+
 ## Fetching Translations from a Running BTCPay Server
 
 By default the tool fetches strings by parsing `Translations.Default.cs` from GitHub. However, some strings are registered via Dependency Injection (by plugins, payment methods, etc.) and do not appear in that file.
