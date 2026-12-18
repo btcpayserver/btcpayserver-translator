@@ -22,13 +22,13 @@ A command-line tool to translate BTCPay Server's UI text to multiple languages u
 
 ### 2. Configure Environment Variables
 
-Copy the example environment file:
+From the repository root, copy the example into the `Translator/` project directory:
 
 ```bash
-cp env.example .env
+cp Translator/env.example Translator/.env
 ```
 
-Edit `.env` and set your API key:
+Edit `Translator/.env` and set your API key. The translator reads `.env` from its working directory, so run the commands below from `Translator/`:
 
 ```bash
 # Required: Your OpenRouter API key
