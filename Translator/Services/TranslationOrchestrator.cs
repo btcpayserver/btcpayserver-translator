@@ -68,8 +68,10 @@ public class TranslationOrchestrator
                            "../BTCPayServer/translations";
             var outputPath = Path.Combine(outputDir, $"{languageInfo.Name.ToLower()}.json");
 
-            // Load existing translations if they exist
-            var existingTranslations = await _fileWriter.LoadExistingBackendTranslationsAsync(outputPath);
+            // Only initial creation may start without a pack. An existing pack must load successfully.
+            var existingTranslations = File.Exists(outputPath)
+                ? await _fileWriter.LoadExistingBackendTranslationsAsync(outputPath)
+                : new Dictionary<string, string>();
 
             // Determine what needs to be translated
             Dictionary<string, string> translationsToProcess;
@@ -376,7 +378,8 @@ public class TranslationOrchestrator
 
             _logger.LogInformation("Found {Count} translation files to update", translationFiles.Length);
 
-            var languageCodes = new List<string>();
+            var results = new Dictionary<string, bool>();
+            Dictionary<string, string>? sourceTranslations = null;
             var skipped = 0;
             foreach (var filePath in translationFiles)
             {
@@ -388,81 +391,51 @@ public class TranslationOrchestrator
                     _logger.LogWarning("  - {FileName} -> Unknown language, skipping", fileName);
                     continue;
                 }
-                var existing = await _fileWriter.LoadExistingBackendTranslationsAsync(filePath);
-                if (existing.TryGetValue("_scope", out var scope) && scope == "checkout")
+                try
                 {
-                    _logger.LogInformation("  - {FileName} -> checkout-only pack, skipping. Use 'update --language {Code}' to complete it",
-                        fileName, languageInfo.Code);
-                    skipped++;
+                    var existing = await _fileWriter.LoadExistingBackendTranslationsAsync(filePath);
+                    if (existing.TryGetValue("_scope", out var scope) && scope == "checkout")
+                    {
+                        _logger.LogInformation("  - {FileName} -> checkout-only pack, skipping. Use 'update --language {Code}' to complete it",
+                            fileName, languageInfo.Code);
+                        skipped++;
+                        continue;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error during update process for language {LanguageCode}: could not read {FilePath}", languageInfo.Code, filePath);
+                    results[languageInfo.Code] = false;
+                    if (!continueOnError)
+                        break;
                     continue;
                 }
-                languageCodes.Add(languageInfo.Code);
-                _logger.LogInformation("  - {FileName} -> {LanguageCode} ({LanguageName})", fileName, languageInfo.Code, languageInfo.Name);
+
+                sourceTranslations ??= await GetSourceTranslationsAsync();
+                var success = await UpdateLanguageWithSourceAsync(languageInfo.Code, sourceTranslations);
+                results[languageInfo.Code] = success;
+                if (!success && !continueOnError)
+                    break;
             }
 
-            if (languageCodes.Count == 0)
+            if (results.Count == 0 && skipped == 0)
             {
-                if (skipped > 0)
-                {
-                    _logger.LogInformation("Nothing to update: all {Count} packs are checkout-only", skipped);
-                    return new Dictionary<string, bool>();
-                }
                 _logger.LogError("No valid language files found to update");
                 return null;
             }
 
-            _logger.LogInformation("Starting update for {Count} languages", languageCodes.Count);
-            var sourceTranslations = await GetSourceTranslationsAsync();
-            _logger.LogInformation("Found {Count} strings in source", sourceTranslations.Count);
-
-            return await UpdateMultipleLanguagesWithSourceAsync(languageCodes, sourceTranslations, continueOnError);
+            if (results.Count == 0)
+                _logger.LogInformation("Nothing to update: all {Count} packs are checkout-only", skipped);
+            else
+                _logger.LogInformation("Batch update completed: {SuccessCount}/{TotalCount} languages successful",
+                    results.Values.Count(success => success), results.Count);
+            return results;
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error during update-all process");
-            return null; // CHANGED
+            return null;
         }
-    }
-
-    private async Task<Dictionary<string, bool>> UpdateMultipleLanguagesWithSourceAsync(
-        IEnumerable<string> languageCodes,
-        Dictionary<string, string> sourceTranslations,
-        bool continueOnError = true)
-    {
-        var results = new Dictionary<string, bool>();
-
-        foreach (var languageCode in languageCodes)
-        {
-            try
-            {
-                _logger.LogInformation("Starting update for language: {LanguageCode}", languageCode);
-                var success = await UpdateLanguageWithSourceAsync(languageCode, sourceTranslations);
-                results[languageCode] = success;
-
-                if (!success && !continueOnError)
-                {
-                    _logger.LogWarning("Update failed for {LanguageCode}, stopping batch process", languageCode);
-                    break;
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error updating language {LanguageCode}", languageCode);
-                results[languageCode] = false;
-
-                if (!continueOnError)
-                {
-                    break;
-                }
-            }
-        }
-
-        var totalLanguages = results.Count;
-        var successfulLanguages = results.Values.Count(success => success);
-        _logger.LogInformation("Batch update completed: {SuccessCount}/{TotalCount} languages successful",
-            successfulLanguages, totalLanguages);
-
-        return results;
     }
 
     private async Task<bool> UpdateLanguageWithSourceAsync(string languageCode, Dictionary<string, string> sourceTranslations)
