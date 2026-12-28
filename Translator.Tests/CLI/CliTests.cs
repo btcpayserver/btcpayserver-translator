@@ -60,13 +60,15 @@ public class CliTests
     public async Task UpdateAll_WhenNoTranslationFilesFound_ReturnsNonZero()
     {
         var outputDirectory = CreateTempDirectory();
+        var inputFile = CreateKnownTranslationsInputFile();
         try
         {
             var result = await CliTestHost.RunAsync(
                 ["update-all"],
                 new Dictionary<string, string?>
                 {
-                    ["Translation__OutputDirectory"] = outputDirectory
+                    ["Translation__OutputDirectory"] = outputDirectory,
+                    ["Translation__InputFile"] = inputFile
                 });
 
             Assert.NotEqual(0, result.ExitCode);
@@ -74,6 +76,7 @@ public class CliTests
         }
         finally
         {
+            File.Delete(inputFile);
             if (Directory.Exists(outputDirectory))
             {
                 Directory.Delete(outputDirectory, recursive: true);
@@ -85,21 +88,25 @@ public class CliTests
     public async Task BatchUpdate_WithContinueOnError_ProcessesMultipleLanguages_AndReturnsNonZero()
     {
         var outputDirectory = CreateTempDirectory();
+        var inputFile = CreateKnownTranslationsInputFile();
         try
         {
             var result = await CliTestHost.RunAsync(
                 ["batch-update", "--languages", "fr-FR", "xx", "--continue-on-error"],
                 new Dictionary<string, string?>
                 {
-                    ["Translation__OutputDirectory"] = outputDirectory
+                    ["Translation__OutputDirectory"] = outputDirectory,
+                    ["Translation__InputFile"] = inputFile
                 });
 
             Assert.NotEqual(0, result.ExitCode);
+            Assert.Contains("Translation file not found", result.CombinedOutput);
             Assert.Contains("Unsupported language code: xx", result.CombinedOutput);
             Assert.Matches(@"Batch update completed: \d+/2", result.CombinedOutput);
         }
         finally
         {
+            File.Delete(inputFile);
             if (Directory.Exists(outputDirectory))
             {
                 Directory.Delete(outputDirectory, recursive: true);
