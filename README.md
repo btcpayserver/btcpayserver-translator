@@ -149,7 +149,9 @@ Options: `--source-file <path>` (local file, overrides the configured InputFile)
 
 ### Validate Translation Packs Before Submitting
 
-Run the same read-only validation command used in CI after editing a pack:
+Run the same read-only validation command used in CI after editing a pack.
+Run these commands from `Translator/`, where the default output directory is `../translations`.
+Set `Translation__OutputDirectory` to override the translation pack directory if needed:
 
 ```bash
 dotnet run -- validate-packs
@@ -165,8 +167,10 @@ To explicitly apply automatic fixes, run:
 dotnet run -- validate-packs --fix
 ```
 
-Fix mode can restore English fallback text or remove affected keys. Review the resulting
-translation diff before committing; entries still reported after the fix passes need manual review.
+Fix mode scans every JSON pack in the configured directory, not just the one you edited,
+and can modify any pack with fixable issues by restoring English fallback text or removing
+keys. Review the resulting translation diff before committing; entries still reported after
+the fix passes need manual review.
 
 ## Fetching Translations from a Running BTCPay Server
 
